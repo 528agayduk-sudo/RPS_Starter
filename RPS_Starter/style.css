@@ -10,7 +10,7 @@
 
 body {
   background-color: var(--page-bg);
-  background-image: url("images/cavebg.svg");
+  background-image: url("images/cavebg.png");
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
