@@ -1,7 +1,7 @@
 :root {
   --main-color: #1a6fa8;
   --accent-color: #f2a900;
-  --page-bg: #f4f6f9;
+  --page-bg: #1b1f2a;
   --card-bg: #ffffff;
   --text-color: #1b1f2a;
   --win-color: #1e8a4c;
@@ -12,7 +12,7 @@ body {
   background-color: var(--page-bg);
   background-image: url("images/cavebg.png");
   background-position: center;
-  background-size: cover;
+  background-size: 100% 100%;
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--text-color);
@@ -143,6 +143,15 @@ main.container {
 .btn-choice:focus {
   background-color: #ffd98a;
   color: #16130d;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-image: url("images/cavebgmobile.png");
+    background-position: center top;
+    background-size: cover;
+    background-attachment: scroll;
+  }
 }
 
 @media (max-width: 700px), (max-height: 500px) {
