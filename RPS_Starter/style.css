@@ -10,32 +10,39 @@
 
 body {
   background-color: var(--page-bg);
+  background-image: url("images/cavebg.svg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--text-color);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .site-nav {
-  background-color: var(--main-color);
+  background-color: transparent;
 }
 
 .site-nav .navbar-brand {
   color: #ffffff;
   font-weight: bold;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .nav-tag {
-  background-color: var(--accent-color);
-  color: var(--text-color);
-  border-radius: 20px;
-  padding: 4px 12px;
+  background-color: transparent;
+  color: #ffffff;
+  padding: 0;
   font-size: 0.85rem;
   font-weight: bold;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .hero {
-  background-color: var(--card-bg);
+  background-color: transparent;
+  color: #ffffff;
   padding: 40px 0 28px;
-  border-bottom: 4px solid var(--accent-color);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .score-box {
