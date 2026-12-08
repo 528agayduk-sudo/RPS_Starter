@@ -29,6 +29,29 @@ if (randomNumber === 0) {
 }
 console.log("Computers Choice: " + computerChoice);
 
+// Get winner
+let result;
+
+if (playerChoice === computerChoice) {
+    result = "It's a tie!";
+} else if (playerChoice === "Rock" && computerChoice === "Scissors") {
+    playerWins += 1;
+    result = "You win!";
+} else if (playerChoice === "Paper" && computerChoice === "Rock") {
+    playerWins += 1;
+    result = "You win!";
+} else if (playerChoice === "Scissors" && computerChoice === "Paper") {
+    playerWins += 1;
+    result = "You win!";
+} else {
+    computerWins += 1;
+    result = "Computer wins!";
+}
+
+document.getElementById("playerScore").textContent = playerWins;
+document.getElementById("computerScore").textContent = computerWins;
+document.getElementById("roundResult").textContent = result;
+
 //Show choices as images on screen
 document.getElementById("playerImg").src = "images/" + playerChoice + ".svg"
 document.getElementById("computerImg").src = "images/" + computerChoice + ".svg"
