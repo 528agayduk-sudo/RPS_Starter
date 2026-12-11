@@ -21,11 +21,11 @@ let randomNumber = Math.floor(Math.random() * 3);
 let computerChoice;
 
 if (randomNumber === 0) {
-    computerChoice = "Rock";
+    computerChoice = "Sword";
 } else if (randomNumber === 1) {
-    computerChoice = "Paper";
+    computerChoice = "Shield";
 } else {
-   computerChoice = "Scissors";
+   computerChoice = "Axe";
 }
 console.log("Computers Choice: " + computerChoice);
 
@@ -34,13 +34,13 @@ let result;
 
 if (playerChoice === computerChoice) {
     result = "It's a tie!";
-} else if (playerChoice === "Rock" && computerChoice === "Scissors") {
+} else if (playerChoice === "Sword" && computerChoice === "Axe") {
     playerWins += 1;
     result = "You win!";
-} else if (playerChoice === "Paper" && computerChoice === "Rock") {
+} else if (playerChoice === "Shield" && computerChoice === "Sword") {
     playerWins += 1;
     result = "You win!";
-} else if (playerChoice === "Scissors" && computerChoice === "Paper") {
+} else if (playerChoice === "Axe" && computerChoice === "Shield") {
     playerWins += 1;
     result = "You win!";
 } else {
