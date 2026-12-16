@@ -1,12 +1,14 @@
-// Get username to use in site 
-let playerName = prompt("What is your name?");
+let playerName = "Player";
 
-if (playerName === "" || playerName === null) {
-    playerName = "Player";
-}
+document.getElementById("worldStart").addEventListener("change", function () {
+    if (!this.checked) {
+        return;
+    }
 
-document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
-document.getElementById("playerLabel").textContent = playerName;
+    playerName = document.getElementById("username").value.trim() || "Player";
+    document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
+    document.getElementById("playerLabel").textContent = playerName;
+});
 
 //Set scoring variables
 let playerWins = 0;
