@@ -1,4 +1,10 @@
 let playerName = "Player";
+let playerWins = 0;
+let computerWins = 0;
+let startingLives = 3;
+let playerLives = startingLives;
+let computerLives = startingLives;
+let seriesOver = false;
 
 document.getElementById("worldStart").addEventListener("change", function () {
     if (!this.checked) {
@@ -6,16 +12,64 @@ document.getElementById("worldStart").addEventListener("change", function () {
     }
 
     playerName = document.getElementById("username").value.trim() || "Player";
+    startingLives = Number(document.querySelector('input[name="startingLives"]:checked').value);
     document.getElementById("greeting").textContent = "Welcome, " + playerName + "!";
     document.getElementById("playerLabel").textContent = playerName;
+    resetSeries();
 });
 
-//Set scoring variables
-let playerWins = 0;
-let computerWins = 0;
+document.getElementById("resetBtn").addEventListener("click", resetSeries);
 
-// Fuction that plays the game
+function updateHealthDisplay(elementId, lives) {
+    const healthDisplay = document.getElementById(elementId);
+    const hearts = healthDisplay.querySelectorAll(".health-heart");
+
+    hearts.forEach(function (heart, index) {
+        const isStartingLife = index < startingLives;
+        heart.hidden = !isStartingLife;
+        heart.classList.toggle("is-lost", isStartingLife && index >= lives);
+    });
+
+    const lifeLabel = lives === 1 ? "life" : "lives";
+    healthDisplay.setAttribute("aria-label", lives + " " + lifeLabel + " remaining");
+}
+
+function resetSeries() {
+    playerWins = 0;
+    computerWins = 0;
+    playerLives = startingLives;
+    computerLives = startingLives;
+    seriesOver = false;
+
+    document.getElementById("playerScore").textContent = playerWins;
+    document.getElementById("computerScore").textContent = computerWins;
+    document.getElementById("roundResult").textContent = "Choose your weapon!";
+    document.getElementById("playerImg").src = "images/StandingPosition.svg";
+    document.getElementById("computerImg").src = "images/StandingPosition.svg";
+    document.getElementById("winBanner").classList.add("d-none");
+    document.querySelectorAll(".btn-choice").forEach(function (button) {
+        button.disabled = false;
+    });
+
+    updateHealthDisplay("playerHealthImage", playerLives);
+    updateHealthDisplay("computerHealthImage", computerLives);
+}
+
+function finishSeries() {
+    seriesOver = true;
+    const winner = playerLives > 0 ? playerName : "CPU";
+    document.getElementById("winMessage").textContent = winner + " wins the series!";
+    document.getElementById("winBanner").classList.remove("d-none");
+    document.querySelectorAll(".btn-choice").forEach(function (button) {
+        button.disabled = true;
+    });
+}
+
 function playRound(playerChoice) {
+    if (seriesOver) {
+        return;
+    }
+
     console.log("Player picked: " + playerChoice);
 
 // Get computers Choice 
@@ -38,23 +92,33 @@ if (playerChoice === computerChoice) {
     result = "It's a tie!";
 } else if (playerChoice === "Sword" && computerChoice === "Axe") {
     playerWins += 1;
+    computerLives -= 1;
     result = "You win!";
 } else if (playerChoice === "Shield" && computerChoice === "Sword") {
     playerWins += 1;
+    computerLives -= 1;
     result = "You win!";
 } else if (playerChoice === "Axe" && computerChoice === "Shield") {
     playerWins += 1;
+    computerLives -= 1;
     result = "You win!";
 } else {
     computerWins += 1;
+    playerLives -= 1;
     result = "Computer wins!";
 }
 
 document.getElementById("playerScore").textContent = playerWins;
 document.getElementById("computerScore").textContent = computerWins;
 document.getElementById("roundResult").textContent = result;
+updateHealthDisplay("playerHealthImage", playerLives);
+updateHealthDisplay("computerHealthImage", computerLives);
 
 //Show choices as images on screen
-document.getElementById("playerImg").src = "images/" + playerChoice + ".svg"
-document.getElementById("computerImg").src = "images/" + computerChoice + ".svg"
+document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
+document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+
+if (playerLives === 0 || computerLives === 0) {
+    finishSeries();
+}
 }

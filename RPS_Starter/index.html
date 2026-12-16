@@ -83,14 +83,26 @@
       <div class="score-group player-score col-6">
         <div class="score-box">
           <p class="score-label" id="playerLabel">Name</p>
-          <img class="health-hearts" id="playerHealthImage" src="images/FullHealth.svg" alt="3 hearts remaining">
+          <div class="health-hearts" id="playerHealthImage" role="img" aria-label="3 lives remaining">
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+          </div>
           <p class="score-number">Wins: <span id="playerScore">0</span></p>
         </div>
       </div>
       <div class="score-group computer-score col-6">
         <div class="score-box">
           <p class="score-label">CPU</p>
-          <img class="health-hearts" id="computerHealthImage" src="images/FullHealth.svg" alt="3 hearts remaining">
+          <div class="health-hearts" id="computerHealthImage" role="img" aria-label="3 lives remaining">
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true">&#9829;</span>
+            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+          </div>
           <p class="score-number">Wins: <span id="computerScore">0</span></p>
         </div>
       </div>

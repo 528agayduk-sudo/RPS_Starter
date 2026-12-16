@@ -429,10 +429,24 @@ main.container-fluid {
 }
 
 .health-hearts {
-  display: block;
-  width: clamp(76px, 9.5vw, 100px);
-  height: auto;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  justify-content: center;
+  gap: 2px;
   margin: 0 auto;
+}
+
+.health-heart {
+  color: #e33b3b;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1;
+  text-shadow: 1px 1px 0 #5c1010, -1px -1px 0 #5c1010;
+}
+
+.health-heart.is-lost {
+  color: #4a4a4a;
+  text-shadow: 1px 1px 0 #202020, -1px -1px 0 #202020;
 }
 
 .score-number {
@@ -615,10 +629,6 @@ main.container-fluid {
 
   .score-label {
     font-size: clamp(1.25rem, 6vw, 1.7rem);
-  }
-
-  .health-hearts {
-    width: clamp(70px, 23vw, 95px);
   }
 
   .fighters {
