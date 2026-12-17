@@ -18,6 +18,16 @@ document.getElementById("worldStart").addEventListener("change", function () {
 
 document.getElementById("resetBtn").addEventListener("click", resetSeries);
 
+const tutorialDialog = document.getElementById("tutorialDialog");
+
+document.getElementById("tutorialButton").addEventListener("click", function () {
+    tutorialDialog.showModal();
+});
+
+document.getElementById("tutorialClose").addEventListener("click", function () {
+    tutorialDialog.close();
+});
+
 function updateHealthDisplay(elementId, lives) {
     const healthDisplay = document.getElementById(elementId);
     const hearts = healthDisplay.querySelectorAll(".health-heart");
