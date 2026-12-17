@@ -1,6 +1,4 @@
 let playerName = "Player";
-let playerWins = 0;
-let computerWins = 0;
 let startingLives = 3;
 let playerLives = startingLives;
 let computerLives = startingLives;
@@ -35,14 +33,10 @@ function updateHealthDisplay(elementId, lives) {
 }
 
 function resetSeries() {
-    playerWins = 0;
-    computerWins = 0;
     playerLives = startingLives;
     computerLives = startingLives;
     seriesOver = false;
 
-    document.getElementById("playerScore").textContent = playerWins;
-    document.getElementById("computerScore").textContent = computerWins;
     document.getElementById("roundResult").textContent = "Choose your weapon!";
     document.getElementById("playerImg").src = "images/StandingPosition.svg";
     document.getElementById("computerImg").src = "images/StandingPosition.svg";
@@ -91,25 +85,19 @@ let result;
 if (playerChoice === computerChoice) {
     result = "It's a tie!";
 } else if (playerChoice === "Sword" && computerChoice === "Axe") {
-    playerWins += 1;
     computerLives -= 1;
     result = "You win!";
 } else if (playerChoice === "Shield" && computerChoice === "Sword") {
-    playerWins += 1;
     computerLives -= 1;
     result = "You win!";
 } else if (playerChoice === "Axe" && computerChoice === "Shield") {
-    playerWins += 1;
     computerLives -= 1;
     result = "You win!";
 } else {
-    computerWins += 1;
     playerLives -= 1;
     result = "Computer wins!";
 }
 
-document.getElementById("playerScore").textContent = playerWins;
-document.getElementById("computerScore").textContent = computerWins;
 document.getElementById("roundResult").textContent = result;
 updateHealthDisplay("playerHealthImage", playerLives);
 updateHealthDisplay("computerHealthImage", computerLives);

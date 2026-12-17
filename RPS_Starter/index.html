@@ -28,6 +28,10 @@
       <p class="world-setup__prompt" id="worldOptionsTitle">Choose amount of lives</p>
       <div class="world-setup__buttons" role="group" aria-labelledby="worldOptionsTitle">
         <label class="world-option">
+          <input type="radio" name="startingLives" value="2">
+          <span>Lives: 2</span>
+        </label>
+        <label class="world-option">
           <input type="radio" name="startingLives" value="3" checked>
           <span>Lives: 3</span>
         </label>
@@ -35,7 +39,6 @@
           <input type="radio" name="startingLives" value="5">
           <span>Lives: 5</span>
         </label>
-        <button class="world-option world-option--empty" type="button" disabled aria-label="Empty setting"></button>
         <label class="world-option world-option--create" for="worldStart">Create</label>
       </div>
 
@@ -84,26 +87,24 @@
         <div class="score-box">
           <p class="score-label" id="playerLabel">Name</p>
           <div class="health-hearts" id="playerHealthImage" role="img" aria-label="3 lives remaining">
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
-            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true" hidden><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true" hidden><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
           </div>
-          <p class="score-number">Wins: <span id="playerScore">0</span></p>
         </div>
       </div>
       <div class="score-group computer-score col-6">
         <div class="score-box">
           <p class="score-label">CPU</p>
           <div class="health-hearts" id="computerHealthImage" role="img" aria-label="3 lives remaining">
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true">&#9829;</span>
-            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
-            <span class="health-heart" aria-hidden="true" hidden>&#9829;</span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true"><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true" hidden><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
+            <span class="health-heart" aria-hidden="true" hidden><svg viewBox="0 0 10 9" shape-rendering="crispEdges"><path class="heart-outline" d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"/><path class="heart-fill" d="M1 1h3v1h2V1h3v3H8v1H7v1H6v1H4V7H3V6H2V5H1z"/><path class="heart-highlight" d="M2 2h2v1H2zM1 3h1v1H1z"/></svg></span>
           </div>
-          <p class="score-number">Wins: <span id="computerScore">0</span></p>
         </div>
       </div>
     </section>
