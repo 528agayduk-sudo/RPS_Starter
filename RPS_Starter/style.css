@@ -75,11 +75,12 @@ body {
   display: grid;
   gap: 0.55rem;
   margin-bottom: 1.25rem;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
 }
 
 .world-player-name span {
-  color: #e7f2d3;
+  justify-self: center;
+  color: #fff;
   text-shadow: 2px 2px 0 #263b17;
 }
 
