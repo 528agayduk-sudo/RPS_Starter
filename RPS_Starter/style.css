@@ -195,7 +195,7 @@ body {
 .tutorial-dialog__header {
   display: flex;
   min-height: 92px;
-  padding: 2rem 1.5rem 1rem;
+  padding: 1rem 1.5rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
