@@ -717,10 +717,11 @@ body:has(#worldStart:checked) .win-banner:not(.d-none) {
   background-color: #543b28;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    url("images/DirtBackground.jpg");
+    url("images/DirtEndScreen.svg");
   background-position: center;
-  background-size: auto, cover;
-  background-repeat: no-repeat;
+  background-size: auto, auto;
+  background-repeat: no-repeat, repeat;
+  image-rendering: pixelated;
   color: #f2f2f2;
   text-align: center;
   text-shadow: 2px 2px 0 #21152f;
