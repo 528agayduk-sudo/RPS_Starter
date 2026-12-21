@@ -12,7 +12,9 @@
 </head>
 <body>
 
-  <input class="world-start-toggle" type="checkbox" id="worldStart" aria-label="Start loading the new world">
+  <form id="worldStartForm">
+    <input class="world-start-toggle" type="checkbox" id="worldStart" aria-label="Start loading the new world">
+  </form>
 
   <section class="world-setup" aria-labelledby="worldSetupTitle">
     <div class="world-setup__panel">
@@ -152,12 +154,31 @@
       </div>
     </section>
 
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
-    </section>
-
   </main>
+
+  <section class="win-banner d-none" id="winBanner" aria-labelledby="winMessage">
+    <div class="end-screen__content">
+      <div class="end-screen__victory">
+        <h2 id="winMessage">Series over!</h2>
+        <div class="end-screen__scroll-window">
+          <div class="end-screen__scroll">
+            <p>The last clash fades into the quiet.</p>
+            <p>Every choice brought you here.</p>
+            <p>The world waits for another challenger.</p>
+            <p>What will you do next?</p>
+          </div>
+        </div>
+      </div>
+      <div class="death-screen__content">
+        <h2>You Died!</h2>
+        <p>The CPU won this series. Try again?</p>
+      </div>
+      <div class="end-screen__actions">
+        <button class="btn btn-reset" type="reset" form="worldStartForm">Back to settings</button>
+        <button class="btn btn-reset" id="resetBtn" type="button">Restart game</button>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer text-center">
     <p>Monthly Website #3</p>
