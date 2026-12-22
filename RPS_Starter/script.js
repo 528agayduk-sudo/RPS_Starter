@@ -3,6 +3,8 @@ let startingLives = 3;
 let playerLives = startingLives;
 let computerLives = startingLives;
 let seriesOver = false;
+let fighterResetTimeout;
+let endScreenTimeout;
 
 document.getElementById("worldStart").addEventListener("change", function () {
     if (!this.checked) {
@@ -43,6 +45,8 @@ function updateHealthDisplay(elementId, lives) {
 }
 
 function resetSeries() {
+    clearTimeout(fighterResetTimeout);
+    clearTimeout(endScreenTimeout);
     playerLives = startingLives;
     computerLives = startingLives;
     seriesOver = false;
@@ -63,7 +67,10 @@ function finishSeries() {
     seriesOver = true;
     const winner = playerLives > 0 ? playerName : "CPU";
     document.getElementById("winMessage").textContent = winner + " wins the series!";
-    document.getElementById("winBanner").classList.remove("d-none");
+    clearTimeout(endScreenTimeout);
+    endScreenTimeout = setTimeout(function () {
+        document.getElementById("winBanner").classList.remove("d-none");
+    }, 500);
     document.querySelectorAll(".btn-choice").forEach(function (button) {
         button.disabled = true;
     });
@@ -122,6 +129,12 @@ updateHealthDisplay("computerHealthImage", computerLives);
 //Show choices as images on screen
 document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
 document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+
+clearTimeout(fighterResetTimeout);
+fighterResetTimeout = setTimeout(function () {
+    document.getElementById("playerImg").src = "images/StandingPosition.svg";
+    document.getElementById("computerImg").src = "images/StandingPosition.svg";
+}, 1000);
 
 if (playerLives === 0 || computerLives === 0) {
     finishSeries();
