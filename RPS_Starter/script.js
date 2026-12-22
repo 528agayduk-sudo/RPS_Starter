@@ -69,6 +69,12 @@ function finishSeries() {
     });
 }
 
+function flashDamage() {
+    document.body.classList.remove("damage-flash");
+    void document.body.offsetWidth;
+    document.body.classList.add("damage-flash");
+}
+
 function playRound(playerChoice) {
     if (seriesOver) {
         return;
@@ -105,6 +111,7 @@ if (playerChoice === computerChoice) {
     result = "You win!";
 } else {
     playerLives -= 1;
+    flashDamage();
     result = "Computer wins!";
 }
 

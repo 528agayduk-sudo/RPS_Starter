@@ -24,6 +24,31 @@ body {
   font-family: "Silkscreen", monospace;
 }
 
+body::after {
+  position: fixed;
+  z-index: 9998;
+  inset: 0;
+  background: rgba(210, 0, 0, 0.22);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.damage-flash::after {
+  animation: damage-red-flash 450ms ease-out;
+}
+
+@keyframes damage-red-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
 .world-start-toggle {
   position: fixed;
   width: 1px;
@@ -887,6 +912,10 @@ body:has(#worldStart:checked):not(:has(#playerHealthImage .health-heart:not([hid
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body.damage-flash::after {
+    animation-duration: 1ms;
+  }
+
   .win-banner:not(.d-none) .end-screen__scroll {
     animation-duration: 1ms;
   }
