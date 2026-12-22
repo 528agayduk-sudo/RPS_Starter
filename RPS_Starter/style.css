@@ -680,21 +680,47 @@ main.container-fluid {
 }
 
 .btn-choice {
-  width: 100%;
+  display: grid;
+  width: 80%;
   aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
   border: 0;
-  border-radius: 30%;
-  background-color: var(--button-bg);
-  color: #17130b;
-  font-size: clamp(0.65rem, 1.1vw, 0.8rem);
-  font-weight: 700;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+  border-radius: 0;
+  background-color: transparent;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  box-shadow: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+#swordBtn {
+  background-image: url("images/Sword.svg");
+}
+
+#shieldBtn {
+  background-image: url("images/Shield.svg");
+}
+
+#axeBtn {
+  background-image: url("images/axe.svg");
+}
+
+.choice-buttons > div {
+  display: flex;
+  justify-content: center;
 }
 
 .btn-choice:hover,
 .btn-choice:focus-visible {
-  background-color: var(--button-hover);
-  color: #17130b;
+  filter: brightness(1.15);
+  transform: scale(1.08);
+}
+
+.btn-choice:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 .site-footer,
