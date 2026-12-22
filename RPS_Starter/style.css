@@ -677,9 +677,11 @@ main.container-fluid {
   display: flex;
   width: 31%;
   justify-content: center;
+  mix-blend-mode: multiply;
 }
 
 .btn-choice {
+  position: relative;
   display: grid;
   width: 80%;
   aspect-ratio: 1;
@@ -687,24 +689,36 @@ main.container-fluid {
   place-items: center;
   border: 0;
   border-radius: 0;
-  background-color: transparent;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
+  background: transparent;
   box-shadow: none;
   transition: filter 0.15s ease, transform 0.15s ease;
 }
 
-#swordBtn {
+#swordBtn::before,
+#shieldBtn::before,
+#axeBtn::before {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: 80% 80%;
+  background-repeat: no-repeat;
+  filter: brightness(1.4);
+  content: "";
+  pointer-events: none;
+}
+
+#swordBtn::before {
   background-image: url("images/Sword.svg");
 }
 
-#shieldBtn {
+#shieldBtn::before {
   background-image: url("images/Shield.svg");
+  transform: scaleX(1.8);
 }
 
-#axeBtn {
+#axeBtn::before {
   background-image: url("images/axe.svg");
+  transform: scale(0.92, 1.1);
 }
 
 .choice-buttons > div {
