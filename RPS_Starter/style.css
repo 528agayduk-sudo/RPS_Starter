@@ -482,8 +482,12 @@ body::before {
   left: 7.7%;
   width: 31%;
   height: 72%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: var(--panel-bg);
+  border: 0;
+  background:
+    linear-gradient(rgba(57, 72, 91, 0.28), rgba(57, 72, 91, 0.28)),
+    url("images/Oakplanks.png") repeat;
+  background-size: auto, 512px 512px;
+  image-rendering: pixelated;
   content: "";
   pointer-events: none;
 }
@@ -669,9 +673,10 @@ main.container-fluid {
   position: absolute;
   z-index: 4;
   bottom: 18%;
-  left: 9%;
+  left: 7.7%;
   display: flex;
-  width: 29%;
+  width: 31%;
+  justify-content: center;
 }
 
 .btn-choice {
@@ -852,12 +857,36 @@ body:has(#worldStart:checked):not(:has(#playerHealthImage .health-heart:not([hid
 }
 
 .btn-reset {
-  padding: 0.75rem 1.5rem;
+  min-width: 190px;
+  min-height: 50px;
+  padding: 0.5rem 1.25rem;
   border: 0;
-  border-radius: 1rem;
-  background: var(--button-bg);
-  color: #17130b;
-  font-weight: 700;
+  border-radius: 0;
+  background: url("images/button.png") center / 100% 100% no-repeat;
+  color: #fff;
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+  font-weight: 400;
+  text-shadow: 2px 2px 0 #3f3f3f;
+  cursor: pointer;
+}
+
+.btn-reset:hover,
+.btn-reset:focus-visible {
+  background: url("images/button.png") center / 100% 100% no-repeat;
+  color: #fff;
+  filter: brightness(1.15);
+}
+
+.btn-reset:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+.btn-reset:active {
+  filter: brightness(0.85);
+  transform: translateY(2px);
 }
 
 @media (max-width: 700px) {
