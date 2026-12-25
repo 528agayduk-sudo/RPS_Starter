@@ -640,39 +640,39 @@ main.container-fluid {
   content: "";
 }
 
-.fighters:has(#playerImg[src$="Sword.svg"]):has(#computerImg[src$="Sword.svg"])::before {
+.fighters:has(#playerImg[src$="Sword.png"]):has(#computerImg[src$="Sword.png"])::before {
   background-image: url("images/SwordTie.svg");
 }
 
-.fighters:has(#playerImg[src$="Shield.svg"]):has(#computerImg[src$="Shield.svg"])::before {
+.fighters:has(#playerImg[src$="Shield.png"]):has(#computerImg[src$="Shield.png"])::before {
   background-image: url("images/ShieldTie.svg");
 }
 
-.fighters:has(#playerImg[src$="Axe.svg"]):has(#computerImg[src$="Axe.svg"])::before {
+.fighters:has(#playerImg[src$="Axe.png"]):has(#computerImg[src$="Axe.png"])::before {
   background-image: url("images/AxeTie.svg");
 }
 
-.fighters:has(#playerImg[src$="Sword.svg"]):has(#computerImg[src$="Axe.svg"])::before {
+.fighters:has(#playerImg[src$="Sword.png"]):has(#computerImg[src$="Axe.png"])::before {
   background-image: url("images/PlayerSwordWin.svg");
 }
 
-.fighters:has(#playerImg[src$="Shield.svg"]):has(#computerImg[src$="Sword.svg"])::before {
+.fighters:has(#playerImg[src$="Shield.png"]):has(#computerImg[src$="Sword.png"])::before {
   background-image: url("images/PlayerShieldWin.svg");
 }
 
-.fighters:has(#playerImg[src$="Axe.svg"]):has(#computerImg[src$="Shield.svg"])::before {
+.fighters:has(#playerImg[src$="Axe.png"]):has(#computerImg[src$="Shield.png"])::before {
   background-image: url("images/playerAxeWin.svg");
 }
 
-.fighters:has(#playerImg[src$="Sword.svg"]):has(#computerImg[src$="Shield.svg"])::before {
+.fighters:has(#playerImg[src$="Sword.png"]):has(#computerImg[src$="Shield.png"])::before {
   background-image: url("images/CompShieldWin.svg");
 }
 
-.fighters:has(#playerImg[src$="Shield.svg"]):has(#computerImg[src$="Axe.svg"])::before {
+.fighters:has(#playerImg[src$="Shield.png"]):has(#computerImg[src$="Axe.png"])::before {
   background-image: url("images/compAxeWin.svg");
 }
 
-.fighters:has(#playerImg[src$="Axe.svg"]):has(#computerImg[src$="Sword.svg"])::before {
+.fighters:has(#playerImg[src$="Axe.png"]):has(#computerImg[src$="Sword.png"])::before {
   background-image: url("images/compSwordWin.svg");
 }
 
@@ -702,7 +702,6 @@ main.container-fluid {
   display: flex;
   width: 31%;
   justify-content: center;
-  mix-blend-mode: multiply;
 }
 
 .btn-choice {
@@ -727,34 +726,26 @@ main.container-fluid {
   background-position: center;
   background-size: 80% 80%;
   background-repeat: no-repeat;
-  filter: brightness(1.4);
   content: "";
   pointer-events: none;
 }
 
 #swordBtn::before {
-  background-image: url("images/Sword.svg");
+  background-image: url("images/Sword.png");
 }
 
 #shieldBtn::before {
-  background-image: url("images/Shield.svg");
-  transform: scaleX(1.8);
+  background-image: url("images/Shield.png");
+  transform: scaleY(1.1);
 }
 
 #axeBtn::before {
-  background-image: url("images/axe.svg");
-  transform: scale(0.92, 1.1);
+  background-image: url("images/Axe.png");
 }
 
 .choice-buttons > div {
   display: flex;
   justify-content: center;
-}
-
-.btn-choice:hover,
-.btn-choice:focus-visible {
-  filter: brightness(1.15);
-  transform: scale(1.08);
 }
 
 .btn-choice:focus-visible {

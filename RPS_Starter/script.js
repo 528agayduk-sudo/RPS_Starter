@@ -127,8 +127,8 @@ updateHealthDisplay("playerHealthImage", playerLives);
 updateHealthDisplay("computerHealthImage", computerLives);
 
 //Show choices as images on screen
-document.getElementById("playerImg").src = "images/" + playerChoice + ".svg";
-document.getElementById("computerImg").src = "images/" + computerChoice + ".svg";
+document.getElementById("playerImg").src = "images/" + playerChoice + ".png";
+document.getElementById("computerImg").src = "images/" + computerChoice + ".png";
 
 clearTimeout(fighterResetTimeout);
 fighterResetTimeout = setTimeout(function () {
